@@ -6,6 +6,9 @@
     <title>GCE Bolivia - EOR & Payroll Experts</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <meta name="google-site-verification" content="aemQN5py70LKkAJhUDGCnsicPzn_SUBD2tCfFf2DEPk" />
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
@@ -41,6 +44,18 @@
                     <a href="#services" class="bg-gce-orange hover:bg-orange-600 text-white px-5 py-2 rounded-lg font-bold transition-all shadow-md text-sm">Servicios</a>
                     <a href="#contacto" class="bg-gce-orange hover:bg-orange-600 text-white px-5 py-2 rounded-lg font-bold transition-all shadow-md text-sm">Contacto</a>
                 </div>
+                <!-- BOTÓN MENÚ CELULAR -->
+                <button id="menuBtn" type="button" class="md:hidden text-gce-orange text-3xl p-2" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+                    <i id="menuIcon" class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- MENÚ DESPLEGABLE CELULAR -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200 shadow-lg">
+            <div class="px-4 py-4 flex flex-col space-y-3">
+                <a href="news.html" class="block text-center border-2 border-gce-orange text-gce-orange px-5 py-3 rounded-lg font-bold bg-white">Noticias</a>
+                <a href="#services" class="block text-center bg-gce-orange text-white px-5 py-3 rounded-lg font-bold">Servicios</a>
+                <a href="#contacto" class="block text-center bg-gce-orange text-white px-5 py-3 rounded-lg font-bold">Contacto</a>
             </div>
         </div>
     </nav>
@@ -116,13 +131,27 @@
         <img src="logo.jpg" alt="Logo" class="h-10 mx-auto mb-6 grayscale brightness-200 opacity-90">
         <p class="text-white font-bold tracking-widest mb-4">GCE BOLIVIA</p>
         <div class="flex justify-center space-x-8 mb-6">
-            <a href="https://wa.me/59175788547" class="text-white hover:text-gray-200 transition-colors text-2xl"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://wa.me/59175805475" class="text-white hover:text-gray-200 transition-colors text-2xl"><i class="fab fa-whatsapp"></i></a>
             <a href="https://www.linkedin.com/in/jennybolivia" class="text-white hover:text-gray-200 transition-colors text-2xl"><i class="fab fa-linkedin"></i></a>
         </div>
         <p class="text-xs text-white uppercase tracking-widest font-semibold opacity-75">Basados en La Paz, Bolivia</p>
     </footer>
 
     <script>
+        // MENÚ CELULAR: abrir/cerrar
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        function setMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            menuIcon.className = open ? 'fas fa-times' : 'fas fa-bars';
+            menuBtn.setAttribute('aria-expanded', open);
+        }
+        menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+        // Cerrar el menú al tocar un enlace
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
         const scriptURL = 'https://script.google.com/macros/s/AKfycbz-yFNLmjMOYZUBfxCyIiXBe4mMDEGxMfRDQzum8bl0bUbCuVksCKpTLenVT5ei-jC6/exec';
         const form = document.getElementById('gceForm');
         const btn = document.getElementById('submitBtn');
